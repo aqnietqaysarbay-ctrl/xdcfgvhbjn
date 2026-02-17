@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <h1>Quote of the day!</h1>
+      <p class="quote"></p>
+      <div
+        class="container"
+        style="
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          grid-template-rows: repeat(3, 1fr);
+        "
+      ></div>
+      <button>Click me</button>
+    </div>
+    <script>
+      const URL = "https://pokeapi.co/api/v2/pokemon/";
+      const btn = document.querySelector("button");
+      let p = document.querySelector("p");
+      let container = document.querySelector(".container");
+      btn.addEventListener("click", async function () {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        console.log(data);
+        // for (let i = 0; i < data.results.length; i++) {
+        //   let newUrl =
+        //     ` https://pokeapi.co/api/v2/pokemon/${data.results[i].name}`;
+        //   const newPromise = await fetch(newUrl);
+        //   const newData = await newPromise.json();
+        //   console.log(newData);
+        //   let div = document.createElement("div");
+        //   div.innerHTML = `
+        //     <h1>${newData.name}</h1>
+        //     <img src = '${newData.sprites.back_default}'>
+        //   `;
+        //   container.appendChild(div);
+        // }
+        // let div = document.createElement("div");
+        // div.innerHTML = `
+        //    <h1>${data.Title}</h1>
+        // <p>${data.Country}</p>
+        // <img src="${data.Poster}">
+        // <p>${data.imdbRating} / 10</p>
+        // `;
+        // container.appendChild(div);
+      });
+    </script>
+  </body>
+</html>

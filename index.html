@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Advice generator app</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: hsl(218, 23%, 16%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: "Manrope", sans-serif;
+      }
+
+      .card {
+        background-color: hsl(217, 19%, 24%);
+        width: 500px;
+        height: 200px;
+        border-radius: 15px;
+        padding: 48px;
+        padding-bottom: 72px;
+        text-align: center;
+        position: relative;
+        box-shadow: 30px 50px 80px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: hsl(150, 100%, 66%);
+        font-size: 13px;
+        letter-spacing: 4px;
+        margin-top: 0;
+        margin-bottom: 24px;
+      }
+
+      p {
+        color: hsl(193, 38%, 86%);
+        font-size: 25px;
+        line-height: 1.4;
+        margin-bottom: 40px;
+        font-weight: 800;
+      }
+
+      .divider {
+        width: 100%;
+        height: 16px;
+        background-image: url(images/pattern-divider-desktop.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-bottom: 8px;
+      }
+
+      button {
+        background-color: hsl(150, 100%, 66%);
+        border: none;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        position: absolute;
+        bottom: -32px;
+        left: 50%;
+        transform: translateX(-50%);
+        transition: 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>ADVICE #117</h1>
+
+      <p>
+        “It is easy to sit up and take notice, what’s difficult is getting up
+        and taking action.”
+      </p>
+
+      <div class="divider"></div>
+
+      <button>
+        <img src="images/icon-dice.svg" alt="" />
+      </button>
+    </div>
+
+    <script>
+      let URL = "https://api.adviceslip.com/advice";
+      let btn = document.querySelector("button");
+      let p = (quote = document.querySelector("p"));
+      let img = document.querySelector("img");
+      let h1 = document.querySelector("h1");
+
+      btn.addEventListener("click", async function add() {
+        let promise = await fetch(URL);
+        let data = await promise.json();
+        p.innerText = data.slip.advice;
+        h1.innerText = `ADVICE #${data.slip.id}`;
+      });
+    </script>
+  </body>
+</html>
